@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurants in Porto | Porto Plates</title>
+  <meta name="description" content="Browse 16 traditional restaurants in Porto. Filter by area and price, save your favorites and see each place's signature dish.">
+  <meta name="author" content="Arthur Moroni">
+  <meta name="theme-color" content="#1F3A68">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Porto Plates">
+  <meta property="og:title" content="Traditional Restaurants in Porto | Porto Plates">
+  <meta property="og:description" content="Browse 16 traditional restaurants in Porto. Filter by area and price, save your favorites and see each place's signature dish.">
+  <meta property="og:url" content="https://arthurrmoroni.github.io/wdd231/final/restaurants.html">
+  <meta property="og:image" content="https://arthurrmoroni.github.io/wdd231/final/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Porto Plates illustration of a francesinha on a table in front of blue azulejo tiles">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/restaurants.mjs"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span>Porto Plates</span>
+      </a>
+      <button id="menu-button" class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"
+        aria-controls="primary-nav"></button>
+      <nav id="primary-nav" aria-label="Main">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html" aria-current="page">Restaurants</a></li>
+        <li><a href="suggest.html">Suggest a Place</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-intro">
+      <h1>Traditional restaurants in Porto</h1>
+      <p>Filter the list by area or price, sort it, and tap the heart to save the places you want to visit. Your choices are saved on this device.</p>
+    </div>
+
+    <form id="filters" class="filters" aria-label="Filter restaurants">
+      <div class="field">
+        <label for="area">Area</label>
+        <select id="area" name="area">
+          <option value="all">All areas</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="price">Price</label>
+        <select id="price" name="price">
+          <option value="all">Any price</option>
+          <option value="1">€ Budget</option>
+          <option value="2">€€ Moderate</option>
+          <option value="3">€€€ Special occasion</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort">
+          <option value="name">Name (A to Z)</option>
+          <option value="price-asc">Price (low to high)</option>
+          <option value="price-desc">Price (high to low)</option>
+        </select>
+      </div>
+      <label class="check" for="favorites-only">
+        <input type="checkbox" id="favorites-only" name="favoritesOnly">
+        Favorites only
+      </label>
+      <button id="clear-filters" class="button button-ghost" type="button">Clear filters</button>
+    </form>
+
+    <p id="results-count" class="results-count" role="status">Loading restaurants…</p>
+    <div id="restaurant-list" class="card-grid" aria-busy="true"></div>
+
+    <p class="note">Opening hours change often, especially on holidays. Please check with each restaurant before you visit.</p>
+  </main>
+
+  <dialog id="restaurant-dialog" class="modal"></dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Porto Plates</p>
+        <p>A student guide to the traditional tascas, cafés and taverns of Porto, Portugal.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/watch?v=YOUR-VIDEO-ID" target="_blank" rel="noopener">Project video demo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="attributions.html">Attributions</a></li>
+        <li><a href="https://github.com/arthurrmoroni" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+      <p class="copyright">&copy; <span id="year">2026</span> Arthur Moroni &middot; WDD 231 &middot; Last modified: <span id="last-modified"></span></p>
+    </div>
+  </footer>
+</body>
+
+</html>

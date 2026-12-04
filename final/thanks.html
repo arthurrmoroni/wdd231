@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You | Porto Plates</title>
+  <meta name="description" content="Thank you for suggesting a restaurant to Porto Plates. Here is a summary of the information you sent.">
+  <meta name="author" content="Arthur Moroni">
+  <meta name="theme-color" content="#1F3A68">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Porto Plates">
+  <meta property="og:title" content="Thank You | Porto Plates">
+  <meta property="og:description" content="Thank you for suggesting a restaurant to Porto Plates. Here is a summary of the information you sent.">
+  <meta property="og:url" content="https://arthurrmoroni.github.io/wdd231/final/thanks.html">
+  <meta property="og:image" content="https://arthurrmoroni.github.io/wdd231/final/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Porto Plates illustration of a francesinha on a table in front of blue azulejo tiles">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/thanks.mjs"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span>Porto Plates</span>
+      </a>
+      <button id="menu-button" class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"
+        aria-controls="primary-nav"></button>
+      <nav id="primary-nav" aria-label="Main">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html">Restaurants</a></li>
+        <li><a href="suggest.html">Suggest a Place</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-intro">
+      <h1>Thank you!</h1>
+      <p id="suggestion-count">Your suggestion has been received.</p>
+    </div>
+    <h2>Your suggestion</h2>
+    <dl id="submission" class="submission"></dl>
+    <a class="button" href="restaurants.html">Back to the restaurants</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Porto Plates</p>
+        <p>A student guide to the traditional tascas, cafés and taverns of Porto, Portugal.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/watch?v=YOUR-VIDEO-ID" target="_blank" rel="noopener">Project video demo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="attributions.html">Attributions</a></li>
+        <li><a href="https://github.com/arthurrmoroni" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+      <p class="copyright">&copy; <span id="year">2026</span> Arthur Moroni &middot; WDD 231 &middot; Last modified: <span id="last-modified"></span></p>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suggest a Restaurant | Porto Plates</title>
+  <meta name="description" content="Know a traditional tasca or café in Porto that is missing from the guide? Send your suggestion to Porto Plates.">
+  <meta name="author" content="Arthur Moroni">
+  <meta name="theme-color" content="#1F3A68">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Porto Plates">
+  <meta property="og:title" content="Suggest a Restaurant | Porto Plates">
+  <meta property="og:description" content="Know a traditional tasca or café in Porto that is missing from the guide? Send your suggestion to Porto Plates.">
+  <meta property="og:url" content="https://arthurrmoroni.github.io/wdd231/final/suggest.html">
+  <meta property="og:image" content="https://arthurrmoroni.github.io/wdd231/final/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Porto Plates illustration of a francesinha on a table in front of blue azulejo tiles">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/suggest.mjs"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span>Porto Plates</span>
+      </a>
+      <button id="menu-button" class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"
+        aria-controls="primary-nav"></button>
+      <nav id="primary-nav" aria-label="Main">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html">Restaurants</a></li>
+        <li><a href="suggest.html" aria-current="page">Suggest a Place</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-intro">
+      <h1>Suggest a restaurant</h1>
+      <p>Help the guide grow. Tell us about a traditional place in Porto that locals love and visitors should know.</p>
+    </div>
+
+    <div class="suggest-layout">
+      <form class="suggest-form" action="thanks.html" method="get">
+        <fieldset>
+          <legend>About you</legend>
+          <div class="form-field">
+            <label for="first-name">First name *</label>
+            <input id="first-name" name="firstName" type="text" autocomplete="given-name" required minlength="2"
+              maxlength="40" pattern="[A-Za-zÀ-ÿ' \-]{2,40}" aria-describedby="first-name-hint">
+            <p id="first-name-hint" class="hint">Letters, spaces, hyphens and apostrophes only.</p>
+          </div>
+          <div class="form-field">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>About the place</legend>
+          <div class="form-field">
+            <label for="restaurant">Restaurant name *</label>
+            <input id="restaurant" name="restaurant" type="text" required minlength="2" maxlength="60">
+          </div>
+          <div class="form-field">
+            <label for="area">Area *</label>
+            <select id="area" name="area" required>
+              <option value="" disabled selected>Choose an area</option>
+              <option>Downtown</option>
+              <option>Ribeira</option>
+              <option>Bonfim</option>
+              <option>Boavista</option>
+              <option>Foz do Douro</option>
+              <option>Miragaia</option>
+              <option>Matosinhos</option>
+              <option>Vila Nova de Gaia</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="dish">Signature dish *</label>
+            <input id="dish" name="dish" type="text" required minlength="3" maxlength="60" aria-describedby="dish-hint">
+            <p id="dish-hint" class="hint">For example: francesinha, tripas, bacalhau or a sandwich.</p>
+          </div>
+          <fieldset class="radio-group">
+            <legend>Price range *</legend>
+            <label class="check"><input type="radio" name="price" value="1" required> € Budget (under €10)</label>
+            <label class="check"><input type="radio" name="price" value="2"> €€ Moderate (€10–€25)</label>
+            <label class="check"><input type="radio" name="price" value="3"> €€€ Special occasion (over €25)</label>
+          </fieldset>
+          <div class="form-field">
+            <label for="reason">Why should it be in the guide?</label>
+            <textarea id="reason" name="reason" rows="4" maxlength="400" aria-describedby="reason-count"></textarea>
+            <p id="reason-count" class="hint" aria-live="polite">0 / 400 characters</p>
+          </div>
+          <label class="check form-field"><input type="checkbox" name="visited" value="yes"> I have eaten there in the last year</label>
+        </fieldset>
+
+        <input type="hidden" name="timestamp" id="timestamp">
+        <button class="button" type="submit">Send suggestion</button>
+      </form>
+
+      <aside class="form-aside" aria-labelledby="aside-title">
+        <h2 id="aside-title">What we look for</h2>
+        <ul>
+          <li>Places with traditional Portuguese food.</li>
+          <li>Family-owned tascas, cafés and taverns.</li>
+          <li>Good value for locals and visitors.</li>
+          <li>A dish that makes the trip worth it.</li>
+        </ul>
+        <p>Fields marked with * are required.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Porto Plates</p>
+        <p>A student guide to the traditional tascas, cafés and taverns of Porto, Portugal.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/watch?v=YOUR-VIDEO-ID" target="_blank" rel="noopener">Project video demo<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="attributions.html">Attributions</a></li>
+        <li><a href="https://github.com/arthurrmoroni" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+      <p class="copyright">&copy; <span id="year">2026</span> Arthur Moroni &middot; WDD 231 &middot; Last modified: <span id="last-modified"></span></p>
+    </div>
+  </footer>
+</body>
+
+</html>
